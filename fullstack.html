@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is Full Stack Development? | CET138</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f7fa;
+            padding-top: 76px;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            position: relative;
+            transition: all 0.3s;
+            color: #2D3436 !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 80px 0 60px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo Sections */
+        .demo-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .demo-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .component-demo {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            background: #fefefe;
+            transition: border-color 0.3s;
+        }
+
+        .component-demo:hover {
+            border-color: var(--primary);
+        }
+
+        .component-demo h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Tech Stack Cards */
+        .tech-stack-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .tech-stack-card:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+
+        .tech-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .icon-frontend { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+        .icon-backend { background: linear-gradient(135deg, #4ECDC4, #44B09E); }
+        .icon-database { background: linear-gradient(135deg, #FFD93D, #FF8C00); }
+        .icon-devops { background: linear-gradient(135deg, #6C63FF, #4834D4); }
+
+        /* Progress Bars */
+        .progress {
+            height: 30px;
+            border-radius: 10px;
+            background: #e9ecef;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        /* Code Display */
+        .code-block {
+            background: #1e1e2f;
+            color: #00D2FF;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .code-block .keyword { color: #ff79c6; }
+        .code-block .string { color: #f1fa8c; }
+        .code-block .comment { color: #6272a4; }
+        .code-block .function { color: #50fa7b; }
+
+        /* Card hover */
+        .card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand gradient-text" href="index.html">
+                <i class="bi bi-code-slash me-2"></i>FSD Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html-demo.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css-demo.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bootstrap-demo.html">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript-demo.html">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container position-relative text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="bi bi-layers-fill"></i> What is Full Stack Development?
+            </h1>
+            <p class="lead">Understanding the complete web development ecosystem from frontend to backend</p>
+            <span class="badge bg-light text-dark mt-2 px-3 py-2">CET138</span>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <!-- Complete Development Stack -->
+        <div class="demo-section">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-stack me-2"></i>Complete Development Stack
+            </h2>
+            <p>Full stack development refers to the ability to work on both the <strong>client-side (frontend)</strong> and <strong>server-side (backend)</strong> portions of web applications. A full stack developer possesses comprehensive knowledge across all layers of the technology stack.</p>
+            
+            <div class="component-demo">
+                <h4><i class="bi bi-diagram-3 me-2"></i>Technology Stack Components</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="tech-stack-card">
+                            <div class="tech-icon icon-frontend">
+                                <i class="bi bi-window-stack"></i>
+                            </div>
+                            <h5 class="fw-bold">Frontend</h5>
+                            <p class="text-muted mb-0 small">User interface and experience</p>
+                            <p class="mb-0 small"><strong>Technologies:</strong> HTML, CSS, JavaScript, React, Vue.js</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="tech-stack-card">
+                            <div class="tech-icon icon-backend">
+                                <i class="bi bi-server"></i>
+                            </div>
+                            <h5 class="fw-bold">Backend</h5>
+                            <p class="text-muted mb-0 small">Server-side logic and APIs</p>
+                            <p class="mb-0 small"><strong>Technologies:</strong> Node.js, Python, PHP, Java, Ruby</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="tech-stack-card">
+                            <div class="tech-icon icon-database">
+                                <i class="bi bi-database-fill"></i>
+                            </div>
+                            <h5 class="fw-bold">Database</h5>
+                            <p class="text-muted mb-0 small">Data storage and management</p>
+                            <p class="mb-0 small"><strong>Technologies:</strong> MySQL, MongoDB, PostgreSQL, Redis</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="tech-stack-card">
+                            <div class="tech-icon icon-devops">
+                                <i class="bi bi-cloud-arrow-up-fill"></i>
+                            </div>
+                            <h5 class="fw-bold">DevOps & Tools</h5>
+                            <p class="text-muted mb-0 small">Deployment and version control</p>
+                            <p class="mb-0 small"><strong>Technologies:</strong> Git, Docker, AWS, CI/CD, Nginx</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It All Connects -->
+        <div class="demo-section">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-arrow-left-right me-2"></i>How It All Connects
+            </h2>
+            <p>A full stack application follows a specific request-response flow where each layer communicates with the others:</p>
+            
+            <div class="component-demo">
+                <h4>Application Flow Diagram</h4>
+                <div class="code-block">
+                    <span class="comment">// Full Stack Application Request Flow</span><br><br>
+                    <span class="keyword">1.</span> <span class="string">User</span> interacts with <span class="string">Browser (Frontend)</span><br>
+                    &nbsp;&nbsp;&nbsp;↓<br>
+                    <span class="keyword">2.</span> <span class="string">HTML/CSS/JavaScript</span> renders the User Interface<br>
+                    &nbsp;&nbsp;&nbsp;↓<br>
+                    <span class="keyword">3.</span> <span class="function">HTTP Request</span> sent to <span class="string">Server (Backend)</span><br>
+                    &nbsp;&nbsp;&nbsp;↓<br>
+                    <span class="keyword">4.</span> <span class="function">API/Logic</span> processes the request<br>
+                    &nbsp;&nbsp;&nbsp;↓<br>
+                    <span class="keyword">5.</span> <span class="function">Database Query</span> retrieves/stores data<br>
+                    &nbsp;&nbsp;&nbsp;↓<br>
+                    <span class="keyword">6.</span> <span class="function">Response</span> sent back to Frontend<br>
+                    &nbsp;&nbsp;&nbsp;↓<br>
+                    <span class="keyword">7.</span> <span class="string">User</span> sees updated interface
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence of Understanding -->
+        <div class="demo-section">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-check2-circle me-2"></i>Evidence of Understanding
+            </h2>
+            <p>This ePortfolio demonstrates full stack concepts through practical implementation across multiple pages:</p>
+            
+            <div class="component-demo">
+                <h4>How This Portfolio Demonstrates Full Stack Knowledge</h4>
+                <ul class="feature-list">
+                    <li>
+                        <strong><i class="bi bi-window me-2"></i>Frontend Development:</strong> 
+                        HTML structure, CSS styling with animations, Bootstrap components, and JavaScript interactivity
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-phone me-2"></i>Responsive Design:</strong> 
+                        Mobile-first approach using Bootstrap grid system, media queries, and flexible layouts
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-emoji-smile me-2"></i>User Experience:</strong> 
+                        Smooth animations, intuitive navigation, accessibility considerations, and interactive elements
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-folder2-open me-2"></i>Code Organization:</strong> 
+                        Modular page structure with consistent design patterns and reusable components
+                    </li>
+                    <li>
+                        <strong><i class="bi bi-git me-2"></i>Version Control:</strong> 
+                        Understanding of Git workflows and collaborative development practices
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Real-World Analogy & Skills -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="demo-section h-100">
+                    <h2 class="fw-bold mb-4">
+                        <i class="bi bi-lightbulb me-2"></i>Real-World Analogy
+                    </h2>
+                    <p>Think of a <strong>restaurant</strong> to understand full stack development:</p>
+                    
+                    <div class="component-demo">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <i class="bi bi-shop" style="font-size: 2rem; color: #FF6B6B;"></i>
+                                    <h5 class="mt-2 mb-1">Frontend = Dining Area</h5>
+                                    <p class="text-muted small mb-0">Menu, tables, waitstaff - what customers see and interact with</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <i class="bi bi-egg-fried" style="font-size: 2rem; color: #4ECDC4;"></i>
+                                    <h5 class="mt-2 mb-1">Backend = Kitchen</h5>
+                                    <p class="text-muted small mb-0">Cooking, inventory, recipes - where the actual work happens</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <i class="bi bi-box-seam" style="font-size: 2rem; color: #FFD93D;"></i>
+                                    <h5 class="mt-2 mb-1">Database = Storage Room</h5>
+                                    <p class="text-muted small mb-0">Ingredients, order history, customer data - organized storage</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="fst-italic text-center mt-3 mb-0">
+                            <i class="bi bi-quote"></i>
+                            Full stack development = Managing the entire restaurant operation!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="demo-section h-100">
+                    <h2 class="fw-bold mb-4">
+                        <i class="bi bi-bar-chart me-2"></i>Key Skills Distribution
+                    </h2>
+                    <p>Current skill levels across different areas of full stack development:</p>
+                    
+                    <div class="component-demo">
+                        <div class="mb-3">
+                            <label class="fw-semibold mb-2">
+                                <i class="bi bi-window me-2"></i>Frontend Development
+                            </label>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 70%">70%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="fw-semibold mb-2">
+                                <i class="bi bi-server me-2"></i>Backend Development
+                            </label>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 60%">60%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="fw-semibold mb-2">
+                                <i class="bi bi-database me-2"></i>Database Management
+                            </label>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning text-dark" style="width: 55%">55%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="fw-semibold mb-2">
+                                <i class="bi bi-cloud me-2"></i>DevOps & Deployment
+                            </label>
+                            <div class="progress">
+                                <div class="progress-bar bg-info text-dark" style="width: 45%">45%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="fw-semibold mb-2">
+                                <i class="bi bi-git me-2"></i>Version Control (Git)
+                            </label>
+                            <div class="progress">
+                                <div class="progress-bar bg-secondary" style="width: 65%">65%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Demos -->
+        <div class="demo-section mt-4">
+            <h2 class="fw-bold mb-4 text-center">
+                <i class="bi bi-link-45deg me-2"></i>Explore Live Demos
+            </h2>
+            <p class="text-center mb-4">Check out the practical demonstrations of each technology:</p>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <a href="html-demo.html" class="btn btn-outline-danger w-100 py-3">
+                        <i class="bi bi-filetype-html d-block mb-1" style="font-size: 1.5rem;"></i>
+                        HTML Demo
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="css-demo.html" class="btn btn-outline-info w-100 py-3">
+                        <i class="bi bi-filetype-css d-block mb-1" style="font-size: 1.5rem;"></i>
+                        CSS Demo
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="bootstrap-demo.html" class="btn w-100 py-3" style="border: 1px solid #7952B3; color: #7952B3;">
+                        <i class="bi bi-bootstrap d-block mb-1" style="font-size: 1.5rem;"></i>
+                        Bootstrap Demo
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="javascript-demo.html" class="btn btn-outline-warning w-100 py-3">
+                        <i class="bi bi-filetype-js d-block mb-1" style="font-size: 1.5rem;"></i>
+                        JavaScript Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-2">CET138 Full Stack Development</h5>
+                    <p class="text-muted mb-0">Understanding the complete web development ecosystem</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-1">&copy; 2026 Full Stack Portfolio | CET138</p>
+                    <small class="text-muted">Built with HTML, CSS, Bootstrap & JavaScript</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        console.log(' Full Stack Development page loaded successfully!');
+        console.log(' Demonstrating understanding of complete web development stack');
+    </script>
+</body>
+</html>

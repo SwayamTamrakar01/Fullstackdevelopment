@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Development Portfolio | CET138</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #00D2FF;
+            --dark: #2D3436;
+            --light: #F8F9FA;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-about: linear-gradient(135deg, #FF6B6B, #FFEAA7);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                rgba(108, 99, 255, 0.05) 0%, 
+                rgba(255, 101, 132, 0.05) 25%, 
+                rgba(0, 210, 255, 0.05) 50%, 
+                rgba(108, 99, 255, 0.05) 75%, 
+                rgba(255, 101, 132, 0.05) 100%);
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-30%, -20%) rotate(120deg); }
+            66% { transform: translate(20%, -10%) rotate(240deg); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            position: relative;
+            transition: var(--transition);
+            color: var(--dark) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 100px 0 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card.about-card::before {
+            background: var(--gradient-about);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            font-size: 1.8rem;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .card-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .icon-about { background: var(--gradient-about); color: #333; }
+        .icon-fullstack { background: var(--gradient-1); }
+        .icon-html { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+        .icon-css { background: linear-gradient(135deg, #4ECDC4, #44B09E); }
+        .icon-bootstrap { background: linear-gradient(135deg, #563D7C, #7952B3); }
+        .icon-javascript { background: linear-gradient(135deg, #F7DF1E, #F0DB4F); color: #333; }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Featured About Section */
+        .featured-about {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .featured-about:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .about-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--gradient-about);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #333;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 25px;
+            margin-top: 60px;
+        }
+
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .feature-card {
+                padding: 25px 20px;
+            }
+            
+            .hero-section {
+                padding: 80px 0 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-code-slash me-2"></i>FSD Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html-demo.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css-demo.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bootstrap-demo.html">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript-demo.html">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">CET138 Assignment 1</span>
+                <h1 class="hero-title">
+                    Full Stack Development<br>
+                    <span class="gradient-text">ePortfolio</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Demonstrating comprehensive understanding of modern web development technologies
+                </p>
+                <a href="#portfolio" class="btn btn-lg px-5 py-3" style="background: var(--gradient-1); color: white; border: none; border-radius: 50px; font-weight: 600;">
+                    Explore Portfolio <i class="bi bi-arrow-down ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick About Preview -->
+    <div class="container">
+        <div class="featured-about">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex align-items-center">
+                        <div class="about-avatar">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-1">Welcome! I'm Swayam Tamrakar</h4>
+                            <p class="text-muted mb-0">Full Stack Development Student | CET138</p>
+                        </div>
+                    </div>
+                    <p class="mt-3 mb-0">
+                        Passionate about creating responsive, user-friendly web applications. 
+                        This portfolio showcases my journey through full stack development, 
+                        featuring working examples and demonstrations of core web technologies.
+                    </p>
+                </div>
+                <div class="col-md-4 text-center mt-3 mt-md-0">
+                    <a href="about.html" class="btn btn-lg px-4" style="background: var(--gradient-about); color: #333; border: none; border-radius: 50px; font-weight: 600;">
+                        <i class="bi bi-person-lines-fill me-2"></i>View Full Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Sections -->
+    <section id="portfolio" class="pb-5">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Portfolio Sections</h2>
+            <div class="row g-4">
+                <!-- About Me Card -->
+                <div class="col-md-6 col-lg-4">
+                    <a href="about.html" class="feature-card about-card">
+                        <div class="card-icon icon-about">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h3 class="card-title">About Me</h3>
+                        <p class="card-description">Learn more about my background, skills, and how to get in touch</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <a href="fullstack.html" class="feature-card">
+                        <div class="card-icon icon-fullstack">
+                            <i class="bi bi-layers"></i>
+                        </div>
+                        <h3 class="card-title">What is Full Stack?</h3>
+                        <p class="card-description">Understanding the complete web development ecosystem from frontend to backend</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <a href="html-demo.html" class="feature-card">
+                        <div class="card-icon icon-html">
+                            <i class="bi bi-filetype-html"></i>
+                        </div>
+                        <h3 class="card-title">HTML</h3>
+                        <p class="card-description">Semantic markup, forms, and multimedia integration</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <a href="css-demo.html" class="feature-card">
+                        <div class="card-icon icon-css">
+                            <i class="bi bi-filetype-css"></i>
+                        </div>
+                        <h3 class="card-title">CSS</h3>
+                        <p class="card-description">Styling, animations, and responsive design techniques</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <a href="bootstrap-demo.html" class="feature-card">
+                        <div class="card-icon icon-bootstrap">
+                            <i class="bi bi-bootstrap"></i>
+                        </div>
+                        <h3 class="card-title">Bootstrap Framework</h3>
+                        <p class="card-description">Grid system, components, and responsive utilities</p>
+                    </a>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <a href="javascript-demo.html" class="feature-card">
+                        <div class="card-icon icon-javascript">
+                            <i class="bi bi-filetype-js"></i>
+                        </div>
+                        <h3 class="card-title">JavaScript</h3>
+                        <p class="card-description">DOM manipulation, events, and dynamic interactions</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <h5 class="fw-bold mb-2">CET138 Full Stack Development</h5>
+                    <p class="text-muted mb-0">Assignment 1 - ePortfolio</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">&copy; 2026 Swayam Tamrakar | Full Stack Portfolio</p>
+                    <small class="text-muted">Built with HTML, CSS, Bootstrap & JavaScript</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        console.log('✅ Portfolio Homepage Loaded Successfully!');
+    </script>
+</body>
+</html>

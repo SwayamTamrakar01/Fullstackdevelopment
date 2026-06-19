@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Framework Demo | CET138</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #7952B3;
+            --gradient: linear-gradient(135deg, #563D7C, #7952B3);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f7fa;
+            padding-top: 76px;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            position: relative;
+            transition: all 0.3s;
+            color: #2D3436 !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0 60px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo Sections */
+        .demo-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .demo-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .component-demo {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            background: #fefefe;
+            transition: border-color 0.3s;
+        }
+
+        .component-demo:hover {
+            border-color: var(--primary);
+        }
+
+        .component-demo h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Grid Demo Visual */
+        .grid-demo-visual .row > div > div {
+            background: var(--gradient);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .grid-demo-visual .row > div > div:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(121, 82, 179, 0.3);
+        }
+
+        /* Code Display */
+        .code-block {
+            background: #1e1e2f;
+            color: #00D2FF;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .code-block .tag {
+            color: #ff79c6;
+        }
+
+        .code-block .class-name {
+            color: #f1fa8c;
+        }
+
+        .code-block .property {
+            color: #8be9fd;
+        }
+
+        .code-block .comment {
+            color: #6272a4;
+        }
+
+        /* Custom card styles */
+        .card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Toast container */
+        .toast-container-demo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+
+        /* Footer */
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand gradient-text" href="index.html">
+                <i class="bi bi-code-slash me-2"></i>FSD Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html-demo.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css-demo.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="bootstrap-demo.html">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript-demo.html">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container position-relative text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="bi bi-bootstrap-fill"></i> Bootstrap Framework
+            </h1>
+            <p class="lead">Rapid, Responsive Web Development with Pre-built Components</p>
+            <span class="badge bg-light text-dark mt-2 px-3 py-2">Version 5.3</span>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <!-- Bootstrap Grid System -->
+        <div class="demo-section">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-grid-3x3-gap me-2"></i>Bootstrap Grid System
+            </h2>
+            <p>The Bootstrap grid system uses a series of containers, rows, and columns to layout and align content. It's built with flexbox and is fully responsive.</p>
+            
+            <div class="component-demo grid-demo-visual">
+                <h4>12-Column Grid Example</h4>
+                <div class="container px-0">
+                    <!-- Equal Columns -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4"><div>.col-md-4</div></div>
+                        <div class="col-md-4"><div>.col-md-4</div></div>
+                        <div class="col-md-4"><div>.col-md-4</div></div>
+                    </div>
+                    <!-- Responsive Columns -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6 col-lg-3"><div>.col-sm-6<br>.col-lg-3</div></div>
+                        <div class="col-sm-6 col-lg-3"><div>.col-sm-6<br>.col-lg-3</div></div>
+                        <div class="col-sm-6 col-lg-3"><div>.col-sm-6<br>.col-lg-3</div></div>
+                        <div class="col-sm-6 col-lg-3"><div>.col-sm-6<br>.col-lg-3</div></div>
+                    </div>
+                    <!-- Mixed Columns -->
+                    <div class="row g-3">
+                        <div class="col-md-8"><div>.col-md-8</div></div>
+                        <div class="col-md-4"><div>.col-md-4</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <span class="comment">&lt;!-- Bootstrap Grid Example --&gt;</span><br>
+                <span class="tag">&lt;div</span> <span class="property">class</span>=<span class="class-name">"row g-3"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="property">class</span>=<span class="class-name">"col-md-4"</span><span class="tag">&gt;</span>Column 1<span class="tag">&lt;/div&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="property">class</span>=<span class="class-name">"col-md-4"</span><span class="tag">&gt;</span>Column 2<span class="tag">&lt;/div&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="property">class</span>=<span class="class-name">"col-md-4"</span><span class="tag">&gt;</span>Column 3<span class="tag">&lt;/div&gt;</span><br>
+                <span class="tag">&lt;/div&gt;</span>
+            </div>
+        </div>
+
+        <!-- Bootstrap Components -->
+        <div class="demo-section">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-puzzle me-2"></i>Bootstrap Components
+            </h2>
+            
+            <!-- Buttons -->
+            <div class="component-demo">
+                <h4><i class="bi bi-ui-radios me-2"></i>Buttons</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-primary">Primary</button>
+                    <button type="button" class="btn btn-secondary">Secondary</button>
+                    <button type="button" class="btn btn-success">Success</button>
+                    <button type="button" class="btn btn-danger">Danger</button>
+                    <button type="button" class="btn btn-warning">Warning</button>
+                    <button type="button" class="btn btn-info">Info</button>
+                    <button type="button" class="btn btn-light border">Light</button>
+                    <button type="button" class="btn btn-dark">Dark</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="button" class="btn btn-outline-primary">Outline</button>
+                    <button type="button" class="btn btn-primary btn-lg">Large</button>
+                    <button type="button" class="btn btn-primary btn-sm">Small</button>
+                    <button type="button" class="btn btn-primary" disabled>Disabled</button>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="component-demo">
+                <h4><i class="bi bi-card-text me-2"></i>Cards</h4>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card card-hover h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">Card Subtitle</h6>
+                                <p class="card-text">Bootstrap cards provide flexible content containers with multiple variants.</p>
+                                <a href="#" class="card-link">Card Link</a>
+                                <a href="#" class="card-link">Another Link</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-hover h-100">
+                            <div class="card-header bg-primary text-white">
+                                <i class="bi bi-star-fill me-1"></i> Featured
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Special Card</h5>
+                                <p class="card-text">Cards can have headers and footers for additional content.</p>
+                                <button class="btn btn-primary">Go somewhere</button>
+                            </div>
+                            <div class="card-footer text-muted">
+                                2 days ago
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-bg-dark card-hover h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Dark Card</h5>
+                                <p class="card-text">Bootstrap 5.3 introduces dark color mode support and improved theming.</p>
+                                <button class="btn btn-outline-light btn-sm">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="component-demo">
+                <h4><i class="bi bi-exclamation-triangle me-2"></i>Alerts</h4>
+                <div class="alert alert-primary alert-dismissible fade show" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>A simple primary alert—check it out!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>Success! Your changes have been saved.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Danger alert! This is a non-dismissible example.
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="component-demo">
+                <h4><i class="bi bi-window me-2"></i>Modal</h4>
+                <p>Click the button below to launch a Bootstrap modal (no custom JavaScript required):</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">
+                    <i class="bi bi-window-fullscreen me-2"></i>Launch Demo Modal
+                </button>
+                <button type="button" class="btn btn-outline-secondary ms-2" data-bs-toggle="modal" data-bs-target="#largeModal">
+                    <i class="bi bi-arrows-fullscreen me-2"></i>Large Modal
+                </button>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="component-demo">
+                <h4><i class="bi bi-graph-up me-2"></i>Progress Bars</h4>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Basic Progress</label>
+                    <div class="progress" style="height: 30px;">
+                        <div class="progress-bar bg-success" style="width: 85%">85% Complete</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Info Progress</label>
+                    <div class="progress" style="height: 30px;">
+                        <div class="progress-bar bg-info" style="width: 60%">60%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Animated Striped Progress</label>
+                    <div class="progress" style="height: 30px;">
+                        <div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" style="width: 45%">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="component-demo">
+                <h4><i class="bi bi-tags me-2"></i>Badges</h4>
+                <div class="mb-3">
+                    <h1>Heading with badge <span class="badge bg-secondary">New</span></h1>
+                    <h2>Heading with badge <span class="badge bg-primary">Featured</span></h2>
+                    <h3>Heading with badge <span class="badge bg-success">Success</span></h3>
+                </div>
+                <div>
+                    <span class="badge rounded-pill bg-primary px-3 py-2">Primary</span>
+                    <span class="badge rounded-pill bg-success px-3 py-2">Success</span>
+                    <span class="badge rounded-pill bg-danger px-3 py-2">Danger</span>
+                    <span class="badge rounded-pill bg-warning text-dark px-3 py-2">Warning</span>
+                    <span class="badge rounded-pill bg-info text-dark px-3 py-2">Info</span>
+                </div>
+            </div>
+
+            <!-- Toast Demo -->
+            <div class="component-demo">
+                <h4><i class="bi bi-chat-dots me-2"></i>Toast Notifications</h4>
+                <p>Bootstrap toasts are lightweight notifications designed to mimic push notifications.</p>
+                <button type="button" class="btn btn-success" id="liveToastBtn">
+                    <i class="bi bi-bell-fill me-2"></i>Show Live Toast
+                </button>
+            </div>
+        </div>
+
+        <!-- Bootstrap Utilities -->
+        <div class="demo-section">
+            <h3 class="fw-bold mb-4">
+                <i class="bi bi-tools me-2"></i>Utility Classes
+            </h3>
+            
+            <div class="component-demo">
+                <h4>Spacing & Borders</h4>
+                <div class="p-4 mb-3 bg-light border rounded shadow-sm">Padding & Border with Shadow</div>
+                <div class="p-5 mb-3 bg-warning text-dark rounded-4 text-center fw-bold">Large Padding & Extra Rounded</div>
+                <div class="border border-primary border-3 p-3 rounded-pill text-center bg-primary bg-opacity-10">Rounded Pill Border with Light Background</div>
+            </div>
+
+            <div class="component-demo">
+                <h4>Text Utilities</h4>
+                <p class="text-primary fs-5">.text-primary with larger font</p>
+                <p class="text-success fw-bold">.text-success .fw-bold</p>
+                <p class="text-muted fst-italic">.text-muted .fst-italic (italic text)</p>
+                <p class="text-uppercase text-danger fw-semibold">uppercase danger text with semibold</p>
+                <p class="text-center text-md-start">Responsive text alignment: center on mobile, left on medium+</p>
+            </div>
+
+            <div class="component-demo">
+                <h4>Display & Flex Utilities</h4>
+                <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded shadow-sm">
+                    <span><i class="bi bi-arrow-left-right"></i> Flex Item 1</span>
+                    <span><i class="bi bi-arrows-move"></i> Flex Item 2</span>
+                    <span><i class="bi bi-arrow-left-right"></i> Flex Item 3</span>
+                </div>
+                <div class="d-none d-md-block mt-3 p-3 bg-info text-white rounded text-center">
+                    <i class="bi bi-eye-fill me-2"></i>Visible only on medium screens and up (≥768px)
+                </div>
+                <div class="d-block d-md-none mt-3 p-3 bg-secondary text-white rounded text-center">
+                    <i class="bi bi-phone-fill me-2"></i>Visible only on small screens (＜768px)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Modal 1 -->
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="demoModalLabel">
+                        <i class="bi bi-bootstrap-fill me-2"></i>Bootstrap Modal Demo
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4>How This Modal Works</h4>
+                    <p>This modal is created using <strong>pure Bootstrap</strong> with no custom JavaScript:</p>
+                    <ul>
+                        <li>HTML data attributes trigger the modal</li>
+                        <li>Bootstrap's JavaScript handles show/hide</li>
+                        <li>Fully responsive and accessible</li>
+                        <li>Supports keyboard navigation (ESC to close)</li>
+                    </ul>
+                    <div class="alert alert-info mt-3">
+                        <i class="bi bi-lightbulb me-2"></i>
+                        <strong>Key Point:</strong> Bootstrap provides pre-built JavaScript plugins that work without writing any custom JS code!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Modal 2 - Large -->
+    <div class="modal fade" id="largeModal" tabindex="-1" aria-labelledby="largeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-gradient" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                    <h5 class="modal-title" id="largeModalLabel">
+                        <i class="bi bi-window-fullscreen me-2"></i>Large Modal Example
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This is a large modal dialog. You can create different sizes using:</p>
+                    <ul>
+                        <li><code>.modal-sm</code> - Small modal</li>
+                        <li><code>.modal-lg</code> - Large modal</li>
+                        <li><code>.modal-xl</code> - Extra large modal</li>
+                    </ul>
+                    <div class="progress mt-3">
+                        <div class="progress-bar bg-success progress-bar-striped" style="width: 75%">75% Complete</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container-demo">
+        <div class="toast" id="liveToast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="3000">
+            <div class="toast-header bg-success text-white">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong class="me-auto">Bootstrap Toast</strong>
+                <small>Just now</small>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                <i class="bi bi-hand-thumbs-up me-2"></i>Hello! This toast notification works perfectly with Bootstrap's JavaScript plugin.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-2">CET138 Full Stack Development</h5>
+                    <p class="text-muted mb-0">Bootstrap Framework Demonstration</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-1">&copy; 2026 Full Stack Portfolio | CET138</p>
+                    <small class="text-muted">Built with Bootstrap 5.3 | Fully responsive and interactive components</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript Bundle (required for modal, navbar, alerts, toasts, etc.) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toast functionality
+        const toastTrigger = document.getElementById('liveToastBtn');
+        const toastLiveExample = document.getElementById('liveToast');
+        
+        if (toastTrigger && toastLiveExample) {
+            toastTrigger.addEventListener('click', function() {
+                const toast = new bootstrap.Toast(toastLiveExample, {
+                    animation: true,
+                    autohide: true,
+                    delay: 3000
+                });
+                toast.show();
+            });
+        }
+
+        console.log(' Bootstrap Demo page loaded successfully!');
+        console.log(' Bootstrap components are fully functional (modals, alerts, toasts)');
+        console.log(' Grid system, utilities, and components all working');
+    </script>
+</body>
+</html>

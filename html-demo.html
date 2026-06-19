@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Demonstration | CET138</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --gradient: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f7fa;
+            padding-top: 76px;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            position: relative;
+            transition: all 0.3s;
+            color: #2D3436 !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #FF6B6B;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0 60px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo Sections */
+        .demo-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .demo-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .live-demo {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            background: #fefefe;
+            transition: border-color 0.3s;
+        }
+
+        .live-demo:hover {
+            border-color: #FF6B6B;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--primary);
+        }
+
+        /* Card hover effect */
+        .card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Code Display */
+        .code-block {
+            background: #1e1e2f;
+            color: #00D2FF;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .code-block .tag {
+            color: #ff79c6;
+        }
+
+        .code-block .class-name {
+            color: #f1fa8c;
+        }
+
+        .code-block .property {
+            color: #8be9fd;
+        }
+
+        .code-block .comment {
+            color: #6272a4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand gradient-text" href="index.html">
+                <i class="bi bi-code-slash me-2"></i>FSD Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="html-demo.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css-demo.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bootstrap-demo.html">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript-demo.html">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container position-relative text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="bi bi-filetype-html"></i> HTML
+            </h1>
+            <p class="lead">HyperText Markup Language - The Structure of the Web</p>
+            <span class="badge bg-light text-dark mt-2 px-3 py-2">HTML5</span>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <!-- HTML Fundamentals -->
+        <div class="demo-section">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-book me-2"></i>HTML Fundamentals
+            </h2>
+            <p>HTML provides the semantic structure for web content. Below are interactive demonstrations of key HTML elements.</p>
+            
+            <h3 class="fw-bold mt-4">Live Demo: HTML Elements</h3>
+            <div class="live-demo">
+                <!-- Working HTML Example -->
+                <h4><i class="bi bi-type me-2"></i>1. Text Elements</h4>
+                <h1>Heading Level 1</h1>
+                <h2>Heading Level 2</h2>
+                <h3>Heading Level 3</h3>
+                <h4>Heading Level 4</h4>
+                <h5>Heading Level 5</h5>
+                <h6>Heading Level 6</h6>
+                <p>This is a <strong>paragraph</strong> with <em>emphasized</em> text and a <a href="#">link</a>.</p>
+                <p>You can also use <mark>marked text</mark>, <del>deleted text</del>, and <ins>inserted text</ins>.</p>
+                
+                <hr>
+                
+                <h4><i class="bi bi-list-ul me-2"></i>2. Lists</h4>
+                <h5>Unordered List</h5>
+                <ul>
+                    <li>Unordered list item 1</li>
+                    <li>Unordered list item 2
+                        <ul>
+                            <li>Nested item 1</li>
+                            <li>Nested item 2</li>
+                        </ul>
+                    </li>
+                    <li>Unordered list item 3</li>
+                </ul>
+                
+                <h5>Ordered List</h5>
+                <ol>
+                    <li>Ordered list item 1</li>
+                    <li>Ordered list item 2</li>
+                    <li>Ordered list item 3</li>
+                </ol>
+                
+                <h5>Description List</h5>
+                <dl>
+                    <dt>HTML</dt>
+                    <dd>HyperText Markup Language - the structure of web pages</dd>
+                    <dt>CSS</dt>
+                    <dd>Cascading Style Sheets - the styling of web pages</dd>
+                </dl>
+                
+                <hr>
+                
+                <h4><i class="bi bi-table me-2"></i>3. Table</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Grade</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Swayam Tamrakar</td>
+                                <td>A</td>
+                                <td>Full Stack</td>
+                                <td><span class="badge bg-success">Passed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Sarah Smith</td>
+                                <td>B+</td>
+                                <td>Web Dev</td>
+                                <td><span class="badge bg-success">Passed</span></td>
+                            </tr>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>C</td>
+                                <td>Database</td>
+                                <td><span class="badge bg-warning text-dark">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <hr>
+                
+                <h4><i class="bi bi-input-cursor-text me-2"></i>4. Form Elements</h4>
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Name:</label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email:</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message:</label>
+                        <textarea class="form-control" id="message" rows="3" placeholder="Your message"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="country" class="form-label">Country:</label>
+                        <select class="form-select" id="country">
+                            <option selected>Choose your country</option>
+                            <option value="np">Nepal</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="us">United States</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="agree">
+                        <label class="form-check-label" for="agree">I agree to the terms and conditions</label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Gender:</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" id="male" value="male">
+                            <label class="form-check-label" for="male">Male</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                            <label class="form-check-label" for="female">Female</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="reset" class="btn btn-outline-secondary">Reset</button>
+                </form>
+                
+                <hr>
+                
+                <h4><i class="bi bi-image me-2"></i>5. Multimedia</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Image Example</h6>
+                        <img src="https://placehold.co/400x200/FF6B6B/white?text=HTML+Image+Demo" alt="HTML Image Demo" class="img-fluid rounded shadow-sm">
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Figure with Caption</h6>
+                        <figure class="figure">
+                            <img src="https://placehold.co/400x200/FF8E53/white?text=Figure+Example" class="figure-img img-fluid rounded" alt="Figure Example">
+                            <figcaption class="figure-caption">A caption for the above image using &lt;figcaption&gt; element.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Concepts -->
+        <div class="demo-section">
+            <h3 class="fw-bold mb-4">
+                <i class="bi bi-lightbulb me-2"></i>Key HTML Concepts Demonstrated
+            </h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-hover h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-layout-text-window-reverse" style="font-size: 2.5rem; color: #FF6B6B;"></i>
+                            </div>
+                            <h5 class="card-title">Semantic Elements</h5>
+                            <p class="card-text">Using <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code> for better structure and accessibility.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-hover h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-input-cursor-text" style="font-size: 2.5rem; color: #FF8E53;"></i>
+                            </div>
+                            <h5 class="card-title">Forms & Input</h5>
+                            <p class="card-text">Creating interactive forms with various input types (<code>text</code>, <code>email</code>, <code>password</code>, <code>checkbox</code>, <code>radio</code>) for user data collection.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-hover h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-camera-reels" style="font-size: 2.5rem; color: #FF6B6B;"></i>
+                            </div>
+                            <h5 class="card-title">Multimedia</h5>
+                            <p class="card-text">Embedding images with <code>&lt;img&gt;</code>, figures with <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code>, videos, and audio using HTML5 tags.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-block mt-4">
+                <span class="comment">&lt;!-- Semantic HTML5 Structure --&gt;</span><br>
+                <span class="tag">&lt;header&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;nav&gt;</span>Navigation content<span class="tag">&lt;/nav&gt;</span><br>
+                <span class="tag">&lt;/header&gt;</span><br>
+                <span class="tag">&lt;main&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;section&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;article&gt;</span>Article content<span class="tag">&lt;/article&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/section&gt;</span><br>
+                <span class="tag">&lt;/main&gt;</span><br>
+                <span class="tag">&lt;footer&gt;</span>Footer content<span class="tag">&lt;/footer&gt;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 Full Stack Portfolio | CET138 - HTML Demonstration</p>
+            <small class="text-muted">Built with semantic HTML5 | Demonstrating proper structure and accessibility</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        console.log(' HTML Demo page loaded successfully!');
+        console.log(' Demonstrating HTML5 semantic elements and structure');
+    </script>
+</body>
+</html>
